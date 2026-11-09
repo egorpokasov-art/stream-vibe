@@ -1,0 +1,62 @@
+@use "@/styles/helpers" as *;
+
+.button {
+  @include reset-button;
+  @include flex-center(true);
+
+  column-gap: 4px;
+  color: var(--color-wight);
+  font-weight: 600;
+  border: var(--border-width-s) solid transparent;
+  border-radius: var(--border-radius-s);
+  padding: fluid-to-laptop(18, 24) fluid-to-laptop(14, 20);
+  background-color: var(--color-red-45);
+  user-select: none;
+
+  @include laptop {
+    border-radius: var(--border-radius-xs);
+  }
+
+  @include hover {
+    color: var(--color-red-45);
+    border-color: var(--color-red-45);
+    background-color: transparent;
+  }
+
+  &:active {
+    scale: 1.03;
+  }
+
+  &:disabled {
+    @include disabled;
+  }
+
+  &:has(&__icon) {
+    background-color: transparent;
+    border: none;
+
+    @include hover {
+      color: var(--color-red-45);
+    }
+  }
+
+  &:has(.button__icon:only-child) {
+    padding: 0;
+  }
+
+  &--transparent {
+    background-color: transparent;
+
+    &:has(.button__icon:only-child) {
+      @include square(44px);
+
+      .button__icon {
+        --size: #{fluid-to-laptop(34, 24)};
+      }
+    }
+  }
+
+  &__label {
+    pointer-events: none;
+  }
+}

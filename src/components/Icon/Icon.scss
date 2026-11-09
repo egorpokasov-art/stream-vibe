@@ -1,0 +1,17 @@
+@use "@/styles/helpers" as *;
+
+.icon {
+  --size: #{fluid(28, 16)};
+
+  @include square(var(--size));
+
+  display: inline-flex;
+
+  &:has(svg) {
+    color: currentColor;
+  }
+
+  svg {
+    transition-duration: var(--transition-duration);
+  }
+}

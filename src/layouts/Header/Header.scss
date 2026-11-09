@@ -1,0 +1,74 @@
+@use "@/styles/helpers" as *;
+
+.header {
+  width: 100%;
+  z-index: 100;
+  position: sticky;
+  top: 0;
+  border-bottom: var(--border-width-s) solid transparent;
+  padding-block: fluid(22, 14);
+  animation-name: scrolling-header;
+  animation-fill-mode: both;
+  animation-timeline: scroll();
+  animation-range: 0 100px;
+
+  @keyframes scrolling-header {
+    to {
+      background-color: var(--color-black-08);
+      border-color: var(--color-black-15);
+    }
+  }
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  &__menu {
+    color: var(--color-gray-60);
+    padding: fluid-to-laptop(14, 8);
+    border: var(--border-width-l) solid var(--color-black-12);
+    border-radius: var(--border-radius-l);
+    background-color: var(--color-black-06);
+
+    @include laptop {
+      border-radius: var(--border-radius-m);
+    }
+
+    &-list {
+      display: flex;
+      align-items: center;
+      column-gap: fluid-to-laptop(6, 2);
+    }
+
+    &-link {
+      color: var(--color-gray-75);
+      border: var(--border-width-s) solid transparent;
+      border-radius: var(--border-radius-s);
+      padding: 14px 24px;
+
+      @include laptop {
+        padding: 12px 20px;
+      }
+
+      &:focus-visible {
+        @include focus-visible(false);
+      }
+
+      &.is-active {
+        font-weight: 500;
+        color: var(--color-wight);
+        background-color: var(--color-black-10);
+        pointer-events: none;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+  }
+}
