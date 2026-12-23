@@ -1,3 +1,68 @@
 .burger-button {
-  
+  --size: 52px;
+  --linesOffsetRight: 14px;
+  --linesOffsetY: 15px;
+
+  @include reset-button;
+  @include square(var(--size));
+
+  position: relative;
+  color: var(--color-white);
+  border: 3px solid var(--color-black-15);
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-black-10);
+  transition-duration: var(--transition-duration);
+
+  &.is-active {
+    .burger-button__line,
+    &::after,
+    &::before {
+      top: 50%;
+      translate: 0 -50%;
+    }
+
+    .burger-button__line {
+      opacity: 0;
+      rotate: 45deg;
+    }
+
+    &::after {
+      rotate: 45deg;
+    }
+
+    &::before {
+      rotate: -45deg;
+    }
+  }
+
+  @include hover {
+    color: var(--color-red-60);
+  }
+
+  &::before,
+  &::after,
+  &__line {
+    content: '';
+    position: absolute;
+    right: var(--linesOffsetRight);
+    width: 18px;
+    height: 2px;
+    border-radius: 5px;
+    background-color: currentColor;
+    transition-duration: var(--transition-duration);
+  }
+
+  &::before {
+    top: var(--linesOffsetY);
+  }
+
+  &::after {
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  &__line {
+    width: 11px;
+    bottom: var(--linesOffsetY);
+  }
 }

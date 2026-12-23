@@ -15,7 +15,7 @@ export default function (props) {
     <>
       <Head htmlAttributes={{ lang: 'en'}}>
         <title>Stream Vibe | {title}</title>
-        <script src="/src/main.js" type="module"/>
+        <script src="/src/modules/main.js" type="module"/>
       </Head>
       <Header url={url}/>
       <Content>

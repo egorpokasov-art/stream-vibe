@@ -1,3 +1,81 @@
 .footer {
-  
+  background-color: var(--color-black-06);
+  padding-block: fluid(100, 50) fluid(50, 20);
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(100, 50);
+  }
+
+  &__menu {
+    --columns: 6;
+
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    gap: 30px fluid-to-laptop(30, 20);
+
+    @include mobile {
+      --columns: 2;
+
+      column-gap: 0;
+    }
+
+    &-column {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      row-gap: fluid(24, 16);
+    }
+
+    &-list {
+      display: flex;
+      flex-direction: column;
+      row-gap: fluid(14, 8);
+    }
+
+    &-link {
+      color: var(--color-gray-60);
+    }
+  }
+
+  &__extra {
+    --offsetTop: #{fluid-to-laptop(24, 20)};
+
+    display: flex;
+    justify-content: space-between;
+    column-gap: 20px;
+    border-top: var(--border);
+    padding-top: var(--offsetTop);
+
+    @include tablet {
+      flex-direction: column;
+      row-gap: 20px;
+    }
+
+    &-links {
+      --columnGap: #{fluid-to-laptop(40, 32)};
+
+      display: flex;
+      align-items: center;
+      column-gap: var(--columnGap);
+    }
+
+    &-link {
+      position: relative;
+      color: var(--color-gray-60);
+
+      &:not(:last-child) {
+        &::after {
+          content: '';
+          position: absolute;
+          width: 1px;
+          height: 100%;
+          background-color: var(--color-gray-60);
+          top: 0;
+          left: calc(100% + var(--columnGap) / 2);
+        }
+      }
+    }
+  }
 }

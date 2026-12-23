@@ -2,7 +2,7 @@ import './Button.scss'
 import classNames from 'classnames'
 import Icon from "@/components/Icon";
 
-const Button = (props) => {
+export default (props) => {
   const {
     className,
     type = 'button',
@@ -12,7 +12,7 @@ const Button = (props) => {
     isLabelHidden = false,
     iconName,
     /*
-      '' (default) / 'transparent'
+      '' (default) / 'transparent' / 'black-10'
     */
     mode = '',
     /*
@@ -52,5 +52,3 @@ const Button = (props) => {
     </Component>
   )
 }
-
-export default Button

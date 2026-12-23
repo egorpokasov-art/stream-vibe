@@ -1,12 +1,12 @@
 import './Icon.scss'
 import classNames from 'classnames'
 import { Sprite } from "minista/assets";
-// import { Icon as MinistaIcon } from 'minista'
 
-const Icon = (props) => {
+export default (props) => {
   const {
     className,
     iconName,
+    hasFill = false,
   } = props
 
   return (
@@ -15,9 +15,9 @@ const Icon = (props) => {
     >
       <Sprite
         src={`/src/assets/icons/${iconName}.svg`}
+        fill={hasFill ? 'currentColor' : 'none'}
+        stroke={hasFill ? 'none' : 'currentColor'}
       />
     </span>
   )
 }
-
-export default Icon

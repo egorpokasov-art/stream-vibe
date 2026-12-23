@@ -1,7 +1,7 @@
 import './Logo.scss'
 import classNames from 'classnames'
 
-const Logo = (props) => {
+export default (props) => {
   const {
     className,
     loading = 'lazy'
@@ -19,11 +19,9 @@ const Logo = (props) => {
       <img
         className="logo__image"
         src="/logo.svg"
-        alt="Stream Vibe Logo"
+        alt="Stream Vibe Index"
         width={200} height={60} loading={loading}
       />
     </a>
   )
 }
-
-export default Logo
